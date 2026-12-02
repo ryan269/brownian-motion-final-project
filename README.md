@@ -1,6 +1,6 @@
 # Brownian motion of suspended particles
 
-SIOG 223A Final Project 5. This MATLAB simulation follows noninteracting particles in three dimensions under viscous drag and Gaussian random forcing.
+Final Project 5. This MATLAB simulation follows noninteracting particles in three dimensions under viscous drag and Gaussian random forcing.
 
 ## One particle
 
