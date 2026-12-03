@@ -8,6 +8,8 @@ Final Project 5. This MATLAB simulation follows noninteracting particles in thre
 
 The bright marker shows the current position. The cyan trail fades with age, the dim line shows the earlier path, and the dotted line projects the particle onto the floor of the plot.
 
+The particle maintains its direction over short stretches and turns as later kicks change its velocity. This resembles the irregular motion of a small particle suspended in a fluid.
+
 ## Ten particles
 
 ![Ten independently moving particles distinguished by ten colors](brownian_ten_particles.gif)
@@ -24,11 +26,23 @@ The three runs use the same ten particles, initial positions, and random kicks. 
 | 0.1 | 0.90 | 236.73 | [Intermediate drag](brownian_alpha_01.gif) |
 | 1 | 0 | 26.05 | [Complete damping of previous velocity](brownian_alpha_1.gif) |
 
-Low drag lets a kick influence many later steps. At $\alpha=1$, the next velocity comes entirely from the newest random kick, which still causes motion in the following position update.
+Lower drag lets a kick influence more subsequent steps. In these runs, the final RMS displacement decreased as $\alpha$ increased. At $\alpha=1$, the newest kick determines the next velocity and still causes motion in the following position update.
+
+### Drag coefficient 0.01
+
+![Ten particles with low drag and a final RMS displacement of 1498.53 model units](brownian_alpha_001.gif)
+
+### Drag coefficient 0.1
+
+![Ten particles with intermediate drag and a final RMS displacement of 236.73 model units](brownian_alpha_01.gif)
+
+### Drag coefficient 1
+
+![Ten particles with a final RMS displacement of 26.05 model units and no velocity retained between steps](brownian_alpha_1.gif)
 
 ## Model
 
-The simulation advances each position using the current velocity. Drag reduces the velocity carried into the next step. Independent Gaussian increments supply the random forcing.
+Let $x_k$ and $v_k$ denote a particle's position and velocity at step $k$, and let $\alpha$ be the drag coefficient.
 
 $$
 x_{k+1}=x_k+v_k\Delta t, \qquad
@@ -37,6 +51,8 @@ v_{k+1}=(1-\alpha\Delta t)v_k+\Delta W_k,
 $$
 
 All runs use $\Delta t=1$, 240 steps, standard normal initial positions, and zero initial velocities. The single-particle run uses seed 5. The ten-particle runs use seed 1 for a controlled comparison. The reported RMS displacement is $\sqrt{\frac{1}{N}\sum_{i=1}^{N}\lVert x_{k,i}-x_{0,i}\rVert^2}$ across the $N$ particles.
+
+MATLAB draws an independent Gaussian increment for each coordinate, particle, and time step. The simulator uses the current velocity in the position update and stores the trajectories. The renderer draws each saved step with fixed axis limits throughout each animation.
 
 ## Run in MATLAB
 
