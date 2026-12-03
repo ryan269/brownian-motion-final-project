@@ -6,9 +6,9 @@ Final Project 5. This MATLAB simulation follows noninteracting particles in thre
 
 ![A single particle moving in three dimensions with a fading cyan trail](brownian_single_particle.gif)
 
-The bright marker shows the current position. The cyan trail fades with age, the dim line shows the earlier path, and the dotted line projects the particle onto the floor of the plot.
+The bright marker shows the current position. The cyan trail fades with time, the dim line shows the earlier path, and the dotted line projects the particle onto the x-y plane of the plot.
 
-The particle maintains its direction over short stretches and turns as later kicks change its velocity. This resembles the irregular motion of a small particle suspended in a fluid.
+The particle maintains its direction over short intervals and changes course as subsequent random impulses alter its velocity. This closely resembles the irregular motion of a small particle suspended in a fluid.
 
 ## Ten particles
 
