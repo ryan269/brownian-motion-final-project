@@ -8,15 +8,15 @@ Final Project 5. This MATLAB simulation follows noninteracting particles in thre
 
 The bright marker shows the current position. The cyan trail fades with time, the dim line shows the earlier path, and the dotted line projects the particle onto the x-y plane of the plot.
 
-The particle maintains its direction over short intervals and changes course as subsequent random impulses alter its velocity. This closely resembles the irregular motion of a small particle suspended in a fluid.
+**Does the simulated motion resemble that of a small particle suspended in a fluid?** Yes. The particle maintains its direction over short intervals and changes course as subsequent random impulses alter its velocity. At $\alpha=0.25$, each update retains 75% of the previous velocity and adds a Gaussian kick.
 
 ## Ten particles
 
 ![Ten independently moving particles distinguished by ten colors](brownian_ten_particles.gif)
 
-Each particle has its own initial position and random kicks. The colors and bottom legend identify particles P1–P10. Both demonstrations use a drag coefficient of $\alpha=0.25$.
+The same update equations apply to all ten particles, each with its own initial position and independent random kicks. The particles move without collisions in a prescribed fluid that they do not affect. The colors and bottom legend identify particles P1–P10. Both demonstrations use a drag coefficient of $\alpha=0.25$.
 
-## Effect of drag
+## Effect of drag (extension)
 
 The three runs use the same ten particles, initial positions, and random kicks. Only $\alpha$ changes. The coordinate limits are set separately for each animation so the trajectories remain visible. Compare the on-screen RMS displacement, which measures how far the particles have moved from their starting points in model distance units.
 
@@ -42,7 +42,7 @@ Lower drag lets a kick influence more subsequent steps. In these runs, the final
 
 ## Model
 
-Let $x_k$ and $v_k$ denote a particle's position and velocity at step $k$, and let $\alpha$ be the drag coefficient.
+With unit mass, Newton's second law $F=ma$ gives the velocity response to viscous drag and random forcing. The position and velocity vectors $x$ and $v$ obey $dx=v\,dt$ and $dv=-\alpha v\,dt+dW$, where $\alpha>0$ is the drag coefficient and $W$ is standard three-dimensional Brownian motion. The MATLAB simulation updates position $x_k$ and velocity $v_k$ at each step $k$ using
 
 $$
 x_{k+1}=x_k+v_k\Delta t, \qquad
