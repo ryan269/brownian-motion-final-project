@@ -3,6 +3,16 @@ function render_brownian_gif(position, outputPath, showAnimation, alpha)
 %   POSITION is indexed by time step, coordinate, and particle. Include
 %   ALPHA for a parameter-analysis caption with the RMS displacement.
 
+%% Make sure the output directory exists
+outputFolder = fileparts(outputPath);
+if ~isempty(outputFolder) && ~isfolder(outputFolder)
+    [created, message] = mkdir(outputFolder);
+    if ~created
+        error('render_brownian_gif:CreateOutputFolder', ...
+            'Could not create the output folder "%s": %s', outputFolder, message);
+    end
+end
+
 %% Set up the figure and fixed three-dimensional axes
 [nFrames, ~, nParticles] = size(position);
 nSteps = nFrames - 1;
@@ -99,7 +109,7 @@ if showDisplacement
     displacement = position - position(1, :, :);
     rmsDisplacement = sqrt(mean(sum(displacement.^2, 2), 3));
 end
-temporaryGif = [tempname(fileparts(outputPath)), '.gif'];
+temporaryGif = [tempname(outputFolder), '.gif'];
 gifCleanup = onCleanup(@() removeTemporaryGif(temporaryGif));
 frameDelay = 0.04;
 

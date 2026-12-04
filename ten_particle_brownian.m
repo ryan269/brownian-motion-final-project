@@ -14,7 +14,7 @@ seed = 1;
 
 %% Simulate and export the animation
 [position, velocity] = simulate_brownian(nParticles, alpha, seed);
-outputFolder = fileparts(mfilename('fullpath'));
+outputFolder = fullfile(fileparts(mfilename('fullpath')), 'result');
 outputPath = fullfile(outputFolder, 'brownian_ten_particles.gif');
 render_brownian_gif(position, outputPath, showAnimation);
 end

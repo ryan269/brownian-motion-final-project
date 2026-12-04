@@ -4,7 +4,7 @@ Final Project 5. This MATLAB simulation follows noninteracting particles in thre
 
 ## One particle
 
-![A single particle moving in three dimensions with a fading cyan trail](brownian_single_particle.gif)
+![A single particle moving in three dimensions with a fading cyan trail](result/brownian_single_particle.gif)
 
 The bright marker shows the current position. The cyan trail fades with time, the dim line shows the earlier path, and the dotted line projects the particle onto the x-y plane of the plot.
 
@@ -12,7 +12,7 @@ The bright marker shows the current position. The cyan trail fades with time, th
 
 ## Ten particles
 
-![Ten independently moving particles distinguished by ten colors](brownian_ten_particles.gif)
+![Ten independently moving particles distinguished by ten colors](result/brownian_ten_particles.gif)
 
 The same update equations apply to all ten particles, each with its own initial position and independent random kicks. The particles move without collisions in a prescribed fluid that they do not affect. The colors and bottom legend identify particles P1–P10. Both demonstrations use a drag coefficient of $\alpha=0.25$.
 
@@ -22,23 +22,23 @@ The three runs use the same ten particles, initial positions, and random kicks. 
 
 | Drag coefficient $\alpha$ | Fraction of velocity retained per step | RMS displacement at step 240 | Animation |
 | ---: | ---: | ---: | --- |
-| 0.01 | 0.99 | 1498.53 | [Low drag](brownian_alpha_001.gif) |
-| 0.1 | 0.90 | 236.73 | [Intermediate drag](brownian_alpha_01.gif) |
-| 1 | 0 | 26.05 | [Complete damping of previous velocity](brownian_alpha_1.gif) |
+| 0.01 | 0.99 | 1498.53 | [Low drag](result/brownian_alpha_001.gif) |
+| 0.1 | 0.90 | 236.73 | [Intermediate drag](result/brownian_alpha_01.gif) |
+| 1 | 0 | 26.05 | [Complete damping of previous velocity](result/brownian_alpha_1.gif) |
 
 Lower drag lets a kick influence more subsequent steps. In these runs, the final RMS displacement decreased as $\alpha$ increased. At $\alpha=1$, the newest kick determines the next velocity and still causes motion in the following position update.
 
 ### Drag coefficient 0.01
 
-![Ten particles with low drag and a final RMS displacement of 1498.53 model units](brownian_alpha_001.gif)
+![Ten particles with low drag and a final RMS displacement of 1498.53 model units](result/brownian_alpha_001.gif)
 
 ### Drag coefficient 0.1
 
-![Ten particles with intermediate drag and a final RMS displacement of 236.73 model units](brownian_alpha_01.gif)
+![Ten particles with intermediate drag and a final RMS displacement of 236.73 model units](result/brownian_alpha_01.gif)
 
 ### Drag coefficient 1
 
-![Ten particles with a final RMS displacement of 26.05 model units and no velocity retained between steps](brownian_alpha_1.gif)
+![Ten particles with a final RMS displacement of 26.05 model units and no velocity retained between steps](result/brownian_alpha_1.gif)
 
 ## Model
 
@@ -54,9 +54,21 @@ All runs use $\Delta t=1$, 240 steps, standard normal initial positions, and zer
 
 MATLAB draws an independent Gaussian increment for each coordinate, particle, and time step. The simulator uses the current velocity in the position update and stores the trajectories. The renderer draws each saved step with fixed axis limits throughout each animation.
 
+## Code structure
+
+The project contains five MATLAB files. The three entry points use the same simulation and rendering functions.
+
+| MATLAB file | Purpose |
+| --- | --- |
+| [`single_particle_brownian.m`](single_particle_brownian.m) | Simulates one suspended particle and exports its 3D trajectory as a GIF. |
+| [`ten_particle_brownian.m`](ten_particle_brownian.m) | Simulates ten independent particles and exports their trajectories together as a GIF. |
+| [`brownian_alpha_analysis.m`](brownian_alpha_analysis.m) | Compares three drag coefficients using the same initial positions and random kicks, exports a GIF for each case, and returns a table of final RMS displacements. |
+| [`simulate_brownian.m`](simulate_brownian.m) | Advances particle positions and velocities under viscous drag and Gaussian random forcing. |
+| [`render_brownian_gif.m`](render_brownian_gif.m) | Draws the 3D trajectories and saves a looping GIF. For the drag comparison, it also displays the RMS displacement at each step. |
+
 ## Run in MATLAB
 
-Open this folder in MATLAB and run the desired function. Each function saves its GIFs beside the source files. Passing `false` suppresses figure windows, and the drag comparison returns a table of final RMS displacements.
+Open this folder in MATLAB and run the desired function. Each entry point saves its GIFs to the [result/](result/) folder, creating it if needed. Passing `false` suppresses figure windows, and the drag comparison returns a table of final RMS displacements.
 
 ```matlab
 single_particle_brownian(false)
@@ -64,5 +76,3 @@ ten_particle_brownian(false)
 results = brownian_alpha_analysis(false);
 disp(results)
 ```
-
-The [single-particle](single_particle_brownian.m), [ten-particle](ten_particle_brownian.m), and [drag comparison](brownian_alpha_analysis.m) functions call a shared [simulation function](simulate_brownian.m) and [GIF renderer](render_brownian_gif.m).

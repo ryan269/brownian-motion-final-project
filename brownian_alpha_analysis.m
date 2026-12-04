@@ -12,7 +12,7 @@ nParticles = 10;
 seed = 1;
 alphaValues = [0.01; 0.1; 1];
 gifFiles = {'brownian_alpha_001.gif'; 'brownian_alpha_01.gif'; 'brownian_alpha_1.gif'};
-outputFolder = fileparts(mfilename('fullpath'));
+outputFolder = fullfile(fileparts(mfilename('fullpath')), 'result');
 finalRmsDisplacement = zeros(size(alphaValues));
 
 %% Simulate, measure, and export each drag case
